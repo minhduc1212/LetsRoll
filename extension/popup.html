@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>LetsRoll - Auto Scroll</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <h1 class="title">
+        <svg class="title-icon" viewBox="0 0 24 24">
+          <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M12,6A6,6 0 0,0 6,12A6,6 0 0,0 12,18A6,6 0 0,0 18,12A6,6 0 0,0 12,6M12,8A4,4 0 0,1 16,12A4,4 0 0,1 12,16A4,4 0 0,1 8,12A4,4 0 0,1 12,8M12,10A2,2 0 0,0 10,12A2,2 0 0,0 12,14A2,2 0 0,0 14,12A2,2 0 0,0 12,10Z" />
+        </svg>
+        LetsRoll
+      </h1>
+      <span class="version">v1.0</span>
+    </div>
+
+    <!-- Main settings form, visible when extension can run -->
+    <div id="settings-view" class="view-content">
+      <div class="form-group">
+        <span class="label">Hướng cuộn</span>
+        <div class="segmented-control">
+          <button class="segment-btn active" id="btn-dir-down" data-dir="down">
+            <svg class="btn-icon" viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+            Xuống
+          </button>
+          <button class="segment-btn" id="btn-dir-up" data-dir="up">
+            <svg class="btn-icon" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+            Lên
+          </button>
+        </div>
+      </div>
+
+      <div class="inputs-row">
+        <div class="form-group input-wrapper">
+          <span class="label">Khoảng cách (px)</span>
+          <input type="number" class="input-field" id="input-distance" min="1" value="50">
+        </div>
+        <div class="form-group input-wrapper">
+          <span class="label">Thời gian chờ (ms)</span>
+          <input type="number" class="input-field" id="input-interval" min="10" step="50" value="1000">
+        </div>
+      </div>
+
+      <div class="switch-row">
+        <span class="switch-label">Cuộn mượt mà</span>
+        <label class="switch">
+          <input type="checkbox" id="checkbox-smooth" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <button class="btn-action" id="btn-start-stop">
+        <svg class="icon-svg" id="icon-action-start" viewBox="0 0 24 24">
+          <polygon points="5 3 19 12 5 21 5 3"></polygon>
+        </svg>
+        <svg class="icon-svg" id="icon-action-stop" viewBox="0 0 24 24" style="display:none">
+          <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
+        </svg>
+        <span id="txt-action">Bắt đầu</span>
+      </button>
+
+      <div class="status-container">
+        <div>
+          <span class="status-dot" id="status-dot"></span>
+          <span id="txt-status">Sẵn sàng</span>
+        </div>
+        <span class="tab-info">Tab hiện tại</span>
+      </div>
+    </div>
+
+    <!-- Error fallback view, shown when on pages like chrome:// -->
+    <div id="error-view" class="view-content hidden">
+      <div class="error-container">
+        <svg class="error-icon" viewBox="0 0 24 24">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+        </svg>
+        <p class="error-message">Không thể chạy tiện ích trên trang hệ thống hoặc cửa hàng Chrome.</p>
+        <p class="error-hint">Hãy thử mở một trang web thông thường (như Wikipedia, tin tức...) để sử dụng tính năng cuộn tự động.</p>
+      </div>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
